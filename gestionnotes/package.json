@@ -1,0 +1,15 @@
+{
+  "name": "gestionnotes",
+  "private": true,
+  "description": "Lance l’API Laravel et le frontend Vite ensemble (évite ECONNREFUSED sur le proxy).",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "cd backend && php artisan serve --host=127.0.0.1 --port=8000",
+    "dev:web": "wait-on -t 60000 tcp:127.0.0.1:8000 && cd frontend && npm run dev",
+    "install:all": "cd backend && composer install && cd ../frontend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "wait-on": "^8.0.3"
+  }
+}
